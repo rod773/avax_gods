@@ -4,3 +4,5 @@ local.env
 production.env
 *.pem
 credentials.json
+
+.vercel

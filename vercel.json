@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "buildCommand": "npm install --prefix client && npm run build --prefix client",
+  "buildCommand": "npm install --prefix client --legacy-peer-deps && npm run build --prefix client",
   "routes": [
     { "src": "/(.*)", "dest": "/api/index.js" }
   ]
