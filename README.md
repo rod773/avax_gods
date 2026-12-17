@@ -1,25 +1,36 @@
-# Coin Rich
+﻿# Avax Gods - Online Multiplayer Web3 NFT Card Game
+![Gameplay](./ad.jpg)
 
-Coin Rich is a cryptocurrency trading dashboard for watching markets, tracking holdings, and reviewing trading context in one place.
+## Run the client-only demo
 
-After signing in, you land on a dashboard with market statistics, sentiment, a Fear & Greed reading, and a live price chart. The market page lists top coins, global cap and volume, and trending names. The portfolio page lets you add, update, and remove holdings, then shows value, cost basis, profit and loss, and allocation.
+The client now includes a local demo mode that does not require a wallet or deployed smart contract. It pairs the player with an arena opponent and saves demo progress in the browser.
 
-There is also a screener for venture-capital-style wallets and sample firm holdings, a chat panel for market and portfolio questions, and an NFT page that previews a coming gallery. A public landing page introduces the product before login.
-
-## Installation
-
-Requires Node.js 18 or later.
-
-```sh
-git clone <GIT_URL>
-cd <REPO_NAME>
+```bash
 npm install
+cd client
+npm install
+cd ..
+npm start
 ```
 
-Start the app:
+To start with a fresh demo profile, clear this site's local storage and cache in your browser.
 
-```sh
-npm run dev
-```
+### Launch your development career with project-based coaching on [JS Mastery Pro](https://www.jsmastery.pro).
 
-This starts: http://localhost:3000
+## Instructions on setting up the Web3 part of the project
+0. `cd web3`
+1. `npx hardhat` -> y → typescript → enter → enter
+2. `npm install @openzeppelin/contracts dotenv @nomiclabs/hardhat-ethers` + Hardhat packages `npm install --save-dev "hardhat@^2.12.0" "@nomicfoundation/hardhat-toolbox@^2.0.0"`
+3. Install [Core](https://chrome.google.com/webstore/detail/core/agoakfejjabomempkjlepdflaleeobhb), a Metamask smart wallet alternative built for Avalanche dApps
+  1. Turn on the testnet mode by: opening up the Core extension -> click the hamburger menu on the top left -> go to advanced -> turn on the testnet mode
+4. Fund your wallet from the [Avax Faucet](https://faucet.avax.network/)
+5. Create a `.env` file and specify a PRIVATE_KEY variable.
+6. To get to the private key, do the following steps:
+  1. Open up the Core extension -> click the hamburger menu on the top left -> go to security and privacy -> click show recovery phase -> enter your password -> copy the phrase -> go to [wallet.avax.network](https://wallet.avax.network/) -> click access wallet -> choose mnemonic key phrase -> paste what the words we’ve copied from Core -> on the sidebar click manage keys -> view c-chain private key -> copy -> paste it in the .env file
+7. Copy the `hardhat.config.ts` file from the GitHub gist down in the description
+8. Copy the `deploy.ts` script from the GitHub gist down in the description
+9. Copy the `AvaxGods.sol` smart contract code from the GitHub gist down in the description
+10. Compile the contract by running the `npx hardhat compile` command
+11. Deploy the smart contract on the Fuji test network by running the `npx hardhat run scripts/deploy.ts --network fuji` command
+  Move the `/artifacts/contracts/AVAXGods.json` file to the `/contract` folder on the frontend
+  Copy the address of the deployed contract from the terminal and paste it into the `/contract/index.js` file of the frontend application
