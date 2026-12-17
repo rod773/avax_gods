@@ -14,9 +14,9 @@
     "axios": "^1.4.0",
     "bcryptjs": "^2.4.3",
     "body-parser": "^2.3.0",
+    "concurrently": "^10.0.6",
     "cookie-parser": "^1.4.5",
     "cors": "^2.8.5",
-    "concurrently": "^10.0.6",
     "crypto": "^1.0.1",
     "dotenv": "^8.6.0",
     "ethers": "^6.16.0",
@@ -43,10 +43,15 @@
     "core-js": "^3.6.5",
     "cross-env": "^10.1.0",
     "css-loader": "^7.1.2",
+    "hardhat": "^3.25.0",
     "html-webpack-plugin": "^5.6.3",
     "nodemon": "^3.1.9",
+    "puppeteer": "^26.3.0",
     "raf": "^3.4.1",
     "style-loader": "^4.0.0",
     "webpack-cli": "^5.1.4"
+  },
+  "allowScripts": {
+    "puppeteer@26.3.0": true
   }
 }

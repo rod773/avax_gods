@@ -2,7 +2,7 @@
   "name": "hardhat-project",
   "devDependencies": {
     "@nomicfoundation/hardhat-toolbox": "^2.0.2",
-    "hardhat": "^2.29.1"
+    "hardhat": "^2.30.0"
   },
   "dependencies": {
     "@nomiclabs/hardhat-ethers": "^2.2.3",

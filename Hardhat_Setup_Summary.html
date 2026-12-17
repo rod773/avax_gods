@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hardhat Setup & AVAX Gods Deployment Summary</title>
+<style>
+  @page {
+    size: A4;
+    margin: 2cm;
+  }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+  h1 {
+    color: #1a1a2e;
+    border-bottom: 3px solid #16213e;
+    padding-bottom: 10px;
+  }
+  h2 {
+    color: #0f3460;
+    border-left: 4px solid #e94560;
+    padding-left: 10px;
+  }
+  h3 {
+    color: #16213e;
+  }
+  .status-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+  }
+  .status-table th, .status-table td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+  }
+  .status-table th {
+    background-color: #16213e;
+    color: white;
+  }
+  .status-table tr:nth-child(even) {
+    background-color: #f2f2f2;
+  }
+  .status-done {
+    color: #2ecc71;
+    font-weight: bold;
+  }
+  .status-pending {
+    color: #f39c12;
+    font-weight: bold;
+  }
+  .status-blocked {
+    color: #e74c3c;
+    font-weight: bold;
+  }
+  .code-block {
+    background-color: #f4f4f4;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 15px;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    overflow-x: auto;
+    margin: 15px 0;
+  }
+  .warning-box {
+    background-color: #fdf2e9;
+    border: 1px solid #e67e22;
+    border-left: 5px solid #e67e22;
+    padding: 15px;
+    margin: 20px 0;
+    border-radius: 5px;
+  }
+  .info-box {
+    background-color: #e8f4fd;
+    border: 1px solid #3498db;
+    border-left: 5px solid #3498db;
+    padding: 15px;
+    margin: 20px 0;
+    border-radius: 5px;
+  }
+  .file-tree {
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 5px;
+    padding: 15px;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    margin: 15px 0;
+  }
+  ul {
+    padding-left: 25px;
+  }
+  .meta {
+    background-color: #f4f4f4;
+    padding: 15px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+  }
+</style>
+</head>
+<body>
+
+<h1>Hardhat Setup & AVAX Gods Smart Contract Deployment Summary</h1>
+
+<div class="meta">
+  <p><strong>Project:</strong> Avax_Gods_v1.0.3.2</p>
+  <p><strong>Working Directory:</strong> D:\Descargas\Avax_Gods_v1.0.3.2</p>
+  <p><strong>Hardhat Project:</strong> D:\Descargas\Avax_Gods_v1.0.3.2\web3</p>
+  <p><strong>Hardhat Version:</strong> 3.25.0</p>
+  <p><strong>Solidity Version:</strong> 0.8.16</p>
+  <p><strong>Target Network:</strong> Avalanche Fuji Testnet</p>
+  <p><strong>Date:</strong> December 17, 2026</p>
+</div>
+
+<h2>1. Hardhat Installation</h2>
+<p>Hardhat was installed locally as a development dependency using npm (consistent with the existing package-lock.json).</p>
+
+<div class="code-block">
+npm install --save-dev hardhat
+</div>
+
+<p><strong>Result:</strong> Hardhat v3.25.0 installed successfully (589 packages added). Verified with:</p>
+<div class="code-block">
+npx hardhat --version
+# Output: 3.25.0
+</div>
+
+<h2>2. Derive Key Script Fix</h2>
+<p>The script <code>web3/derive-key.cjs</code> had an API compatibility issue. ethers v5.7.2 does not expose <code>Wallet.fromPhrase()</code> — it uses <code>Wallet.fromMnemonic()</code> instead.</p>
+
+<p><strong>File:</strong> D:\Descargas\Avax_Gods_v1.0.3.2\web3\derive-key.cjs</p>
+
+<div class="code-block>
+// Line 13 — BEFORE (fails):
+const wallet = ethers.Wallet.fromPhrase(mnemonic.trim());
+
+// Line 13 — AFTER (works):
+const wallet = ethers.Wallet.fromMnemonic(mnemonic.trim());
+</div>
+
+<p><strong>Verification:</strong> Tested with a sample mnemonic — successfully derived address and private key.</p>
+
+<h2>3. Web3 Project Structure</h2>
+<p>All required files were already present in the <code>web3/</code> folder:</p>
+
+<div class="file-tree">
+web3/
+├── hardhat.config.ts          ✅ Already present (Fuji testnet config)
+├── contracts/
+│   └── AvaxGods.sol           ✅ Already present (ERC1155 game contract)
+├── scripts/
+│   └── deploy.ts              ✅ Already present
+├── .env                       ✅ Present (PRIVATE_KEY configured)
+├── node_modules/
+├── package.json
+├── package-lock.json
+└── tsconfig.json
+</div>
+
+<h2>4. Contract Compilation</h2>
+<p>The smart contract was compiled successfully using Hardhat.</p>
+
+<div class="code-block">
+cd web3
+npx hardhat compile --force
+</div>
+
+<p><strong>Output:</strong> Compiled 11 Solidity files successfully (evm target: london).</p>
+
+<h2>5. Deployment Status</h2>
+
+<table class="status-table">
+  <tr>
+    <th>Step</th>
+    <th>Description</th>
+    <th>Status</th>
+  </tr>
+  <tr>
+    <td>1</td>
+    <td>Install Hardhat locally</td>
+    <td class="status-done">✅ Done</td>
+  </tr>
+  <tr>
+    <td>2</td>
+    <td>Fix derive-key.cjs (fromPhrase → fromMnemonic)</td>
+    <td class="status-done">✅ Done</td>
+  </tr>
+  <tr>
+    <td>3</td>
+    <td>Verify hardhat.config.ts, AvaxGods.sol, deploy.ts</td>
+    <td class="status-done">✅ Done</td>
+  </tr>
+  <tr>
+    <td>4</td>
+    <td>Compile contract (npx hardhat compile)</td>
+    <td class="status-done">✅ Done</td>
+  </tr>
+  <tr>
+    <td>5</td>
+    <td>Get test AVAX from Fuji faucet</td>
+    <td class="status-blocked">⏳ Waiting (24 hours)</td>
+  </tr>
+  <tr>
+    <td>6</td>
+    <td>Deploy to Fuji (npx hardhat run scripts/deploy.ts --network fuji)</td>
+    <td class="status-blocked">⏳ Blocked — needs tAVAX</td>
+  </tr>
+  <tr>
+    <td>7</td>
+    <td>Move AVAXGods.json artifact to frontend /contract folder</td>
+    <td class="status-pending">⏳ After deployment</td>
+  </tr>
+  <tr>
+    <td>8</td>
+    <td>Update client/src/contract/index.js with deployed address</td>
+    <td class="status-pending">⏳ After deployment</td>
+  </tr>
+</table>
+
+<h3>Deployment Blocker: Insufficient Test AVAX</h3>
+<div class="warning-box">
+  <p><strong>Error:</strong> ProviderError: insufficient funds for gas * price + value</p>
+  <p><strong>Balance:</strong> 0.5 AVAX</p>
+  <p><strong>Required:</strong> ~0.96 AVAX</p>
+  <p><strong>Missing:</strong> ~0.46 AVAX</p>
+  <br>
+  <p><strong>Solution:</strong> Request free test AVAX from the Avalanche Fuji faucet:</p>
+  <ul>
+    <li>Visit: <a href="https://faucet.avax.network/" target="_blank">https://faucet.avax.network/</a> or <a href="https://core.app/faucet" target="_blank">https://core.app/faucet</a></li>
+    <li>Enter wallet address: <code>0xf67710348FE1e0496c997700a98da3A9844580Ce</code></li>
+    <li>Select Fuji testnet / C-Chain</li>
+    <li>Wait for funds (user reported 24-hour wait)</li>
+  </ul>
+</div>
+
+<h2>6. Post-Deployment Steps (Pending)</h2>
+
+<p>Once test AVAX arrives and deployment succeeds:</p>
+
+<h3>Step A: Deploy the Contract</h3>
+<div class="code-block">
+cd web3
+npx hardhat run scripts/deploy.ts --network fuji
+</div>
+<p>Copy the deployed contract address from the terminal output (e.g., <code>{ AVAXGods: 0x... }</code>).</p>
+
+<h3>Step B: Move Artifact to Frontend</h3>
+<div class="code-block">
+Copy-Item artifacts/contracts/AVAXGods.json ..\client\src\contract\AVAXGods.json
+</div>
+<p>Source: <code>web3/artifacts/contracts/AVAXGods.json</code><br>
+Destination: <code>client/src/contract/AVAXGods.json</code></p>
+
+<h3>Step C: Update Frontend Contract Address</h3>
+<p>Edit <code>client/src/contract/index.js</code>, line 3:</p>
+<div class="code-block>
+// BEFORE (placeholder):
+export const ADDRESS = '0xC6825E381F728a0300f3FD1bf82d9B378FFD83eA';
+
+// AFTER (replace with deployed address):
+export const ADDRESS = '0xYOUR_DEPLOYED_CONTRACT_ADDRESS';
+</div>
+
+<h2>7. Key Files Reference</h2>
+
+<table class="status-table">
+  <tr>
+    <th>File</th>
+    <th>Path</th>
+    <th>Purpose</th>
+  </tr>
+  <tr>
+    <td>hardhat.config.ts</td>
+    <td>web3/hardhat.config.ts</td>
+    <td>Hardhat config with Solidity 0.8.16 and Fuji network settings</td>
+  </tr>
+  <tr>
+    <td>AvaxGods.sol</td>
+    <td>web3/contracts/AvaxGods.sol</td>
+    <td>ERC1155 AVAX Gods game contract (battle logic, player registration, tokens)</td>
+  </tr>
+  <tr>
+    <td>deploy.ts</td>
+    <td>web3/scripts/deploy.ts</td>
+    <td>Deployment script using Pinata metadata URI</td>
+  </tr>
+  <tr>
+    <td>derive-key.cjs</td>
+    <td>web3/derive-key.cjs</td>
+    <td>Script to derive wallet address and private key from mnemonic</td>
+  </tr>
+  <tr>
+    <td>.env</td>
+    <td>web3/.env</td>
+    <td>Contains PRIVATE_KEY and ADDRESS</td>
+  </tr>
+  <tr>
+    <td>index.js</td>
+    <td>client/src/contract/index.js</td>
+    <td>Frontend contract ABI and address export</td>
+  </tr>
+</table>
+
+<div class="warning-box">
+  <h3>⚠️ Security Warning</h3>
+  <p>The recovery phrase and private key were shared in this chat session. They are now exposed.</p>
+  <ul>
+    <li>Do <strong>NOT</strong> use the exposed recovery phrase for any wallet holding real AVAX or funds.</li>
+    <li>Generate a fresh recovery phrase for any production wallet.</li>
+    <li>Never share private keys, recovery phrases, or .env contents publicly.</li>
+    <li>Only share wallet <strong>addresses</strong> (which are safe to share).</li>
+  </ul>
+</div>
+
+<h2>8. Commands Cheat Sheet</h2>
+<div class="code-block>
+# From web3 directory:
+cd web3
+
+# Derive key from mnemonic:
+node derive-key.cjs
+
+# Compile contract:
+npx hardhat compile --force
+
+# Deploy to Fuji (after getting test AVAX):
+npx hardhat run scripts/deploy.ts --network fuji
+
+# Copy artifact to frontend:
+Copy-Item artifacts/contracts/AVAXGods.json ..\client\src\contract\AVAXGods.json
+
+# Check Hardhat version:
+npx hardhat --version
+</div>
+
+<footer>
+  <p style="margin-top: 40px; border-top: 1px solid #ddd; padding-top: 20px; font-size: 12px; color: #666;">
+    Generated by OpenCode assistant | Avax_Gods_v1.0.3.2 | Hardhat Setup Summary
+  </p>
+</footer>
+
+</body>
+</html>
