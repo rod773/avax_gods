@@ -22,14 +22,20 @@ app.use(bodyParser.urlencoded({
     extended: true
 }));
 
-const server = app.listen(config.PORT, '127.0.0.1', () => {
-  console.log(
-    `GameFi is running in ${config.NODE_ENV} mode at http://127.0.0.1:${config.PORT}`
-  );
-  connectUser();
-});
+const isVercel = process.env.VERCEL === '1' || !!process.env.VERCEL_URL;
+
+let server = null;
+if (!isVercel) {
+  server = app.listen(config.PORT, '127.0.0.1', () => {
+    console.log(
+      `GameFi is running in ${config.NODE_ENV} mode at http://127.0.0.1:${config.PORT}`
+    );
+    connectUser();
+  });
+}
 
 const gracefulShutdown = (signal) => {
+  if (!server) return;
   
   server.close(() => {
     console.log('HTTP server closed');
